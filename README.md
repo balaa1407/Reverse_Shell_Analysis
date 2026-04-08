@@ -164,5 +164,3 @@ Do not use these techniques on unauthorized systems.
 ## 👤 Author
 
 **V Ramya Balaa**
-Disclaimer :
-This project is strictly for educational and ethical cybersecurity research purposes.
