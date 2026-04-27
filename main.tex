@@ -181,7 +181,7 @@ TCP 192.168.29.116:52019 192.168.29.114:4444 ESTABLISHED
 This output is exactly what a Blue Team analyst or SIEM rule would look for when hunting for reverse shell activity. Port 4444 has no legitimate business use on a standard desktop workstation, and an \texttt{ESTABLISHED} outbound connection to an external IP on that port would be a strong indicator of compromise. In environments where egress filtering is applied, a connection like this would either be blocked or would generate an automatic alert.
 \subsection{Privilege Assessment and Persistence Attempt}
 After confirming access, an attempt was made to establish persistence by registering the payload as a scheduled task that would run automatically at logon:
-\begin{lstlisting}[language=bash, caption=Failed attempt to create a scheduled task for persistence]
+\begin{lstlisting}[language=bash, caption={Failed attempt to create a scheduled task for persistence}]
 schtasks /create /sc onlogon /tn "WindowsUpdate" /tr "C:\Users\victim\Downloads\invoice.exe" /ru SYSTEM
 ERROR: Access is denied.
 \end{lstlisting}
