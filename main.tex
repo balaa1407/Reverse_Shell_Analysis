@@ -96,6 +96,9 @@ netstat & A built-in network utility used to inspect active TCP connections on t
 \section{Lab Environment}
 % ─────────────────────────────────────────────
 The entire experiment ran within a virtualized environment to ensure complete isolation from external networks. Both machines were hosted on the same physical workstation using a Type-2 hypervisor and were connected exclusively through a host-only virtual network adapter. This configuration allows full TCP/IP communication between the two machines while preventing any traffic from reaching the internet or the host machine's LAN.
+
+\noindent
+\textbf{Environment Specifications:}
 \begin{itemize}
     \item \textbf{Attacker Machine:} Kali Linux, assigned IP \texttt{192.168.29.114}. Allocated 4 GB RAM and 2 virtual CPU cores.
     \item \textbf{Victim Machine:} Windows 10, assigned IP \texttt{192.168.29.116}. Allocated 4 GB RAM and 2 virtual CPU cores.
