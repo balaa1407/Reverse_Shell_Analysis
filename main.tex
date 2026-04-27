@@ -135,7 +135,7 @@ Each argument in this command serves a specific purpose. The \texttt{-p} flag se
 The filename was chosen deliberately. In social engineering scenarios, file names that suggest routine business activity — invoices, receipts, shipping confirmations — are more likely to be opened without suspicion than files with generic names like \texttt{payload.exe} or \texttt{shell.exe}. This naming decision reflects how real threat actors operate.
 \subsection{Hosting the Payload}
 With the executable ready, the next step was making it reachable from the victim machine. Python's built-in HTTP server provided the simplest path to doing this:
-\begin{lstlisting}[language=bash, caption=Starting a lightweight HTTP file server on the attacker machine]
+\begin{lstlisting}[language=bash, caption={Starting a lightweight HTTP file server on the attacker machine}]
 python3 -m http.server 8080
 \end{lstlisting}
 Running this command in the same directory as \texttt{invoice.exe} immediately made the file downloadable at \texttt{http://192.168.29.114:8080/invoice.exe}. From the victim machine's browser, navigating to that URL was enough to trigger a download prompt. This mirrors the delivery mechanism used in many real-world attacks, where payloads are hosted on attacker-controlled infrastructure or compromised legitimate servers and delivered to victims through phishing links.
