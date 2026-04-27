@@ -174,7 +174,7 @@ The output of \texttt{whoami} showed the victim's standard user account — not 
 Privilege escalation attempts failed due to the lack of administrative rights on the victim account, confirming that the shell operated under standard user context throughout the session.
 \subsection{Network State on the Victim}
 Running \texttt{netstat} on the victim machine during the active session produced the following:
-\begin{lstlisting}[language=bash, caption=Active TCP connection visible on the victim via netstat]
+\begin{lstlisting}[language=bash, caption={Active TCP connection visible on the victim via netstat}]
 netstat -an | findstr 4444
 TCP 192.168.29.116:52019 192.168.29.114:4444 ESTABLISHED
 \end{lstlisting}
