@@ -141,7 +141,7 @@ python3 -m http.server 8080
 Running this command in the same directory as \texttt{invoice.exe} immediately made the file downloadable at \texttt{http://192.168.29.114:8080/invoice.exe}. From the victim machine's browser, navigating to that URL was enough to trigger a download prompt. This mirrors the delivery mechanism used in many real-world attacks, where payloads are hosted on attacker-controlled infrastructure or compromised legitimate servers and delivered to victims through phishing links.
 \subsection{Setting Up the Listener}
 For the reverse shell to succeed, the attacker's machine needed an open port waiting to receive the incoming connection before the payload executed. Netcat was configured to listen on port 4444:
-\begin{lstlisting}[language=bash, caption=Opening a Netcat listener on the attacker machine]
+\begin{lstlisting}[language=bash, caption={Opening a Netcat listener on the attacker machine}]
 nc -lvnp 4444
 \end{lstlisting}
 The \texttt{-l} flag puts Netcat into listen mode. \texttt{-v} enables verbose output, which prints connection details as they occur. \texttt{-n} tells Netcat to skip DNS resolution, avoiding delays that could interfere with the connection. \texttt{-p 4444} sets the listening port to match what was hardcoded into the payload. With this command running, the attacker's machine was ready to accept the reverse connection the moment the victim executed the file.
